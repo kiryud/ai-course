@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Reference</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --border-color: #dddddd;
+            --accent-color: #007bff;
+            --danger-bg: #fff5f5;
+            --danger-border: #ffc9c9;
+            --danger-text: #e03131;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        h1 { text-align: center; }
+
+        .controls {
+            position: sticky;
+            top: 0;
+            background: var(--bg-color);
+            padding: 10px 0;
+            border-bottom: 2px solid var(--border-color);
+            z-index: 100;
+            margin-bottom: 20px;
+        }
+
+        .env-selectors, .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .env-selectors label, .filters label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 5px;
+        }
+
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .item-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            transition: border-color 0.2s;
+        }
+
+        .item-card.has-issues {
+            background-color: var(--danger-bg);
+            border-color: var(--danger-border);
+        }
+
+        .item-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .item-title-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-title {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .item-syntax {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: monospace;
+            white-space: pre-wrap;
+            margin: 10px 0;
+            font-size: 0.9em;
+        }
+
+        .item-supports {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .support-badge {
+            margin-right: 10px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .item-notes {
+            font-size: 0.85em;
+            color: var(--danger-text);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--danger-border);
+        }
+
+        .note-entry {
+            margin-bottom: 5px;
+        }
+
+        .preview-section {
+            margin-top: 40px;
+            border-top: 3px solid var(--text-color);
+            padding-top: 20px;
+        }
+
+        .preview-container {
+            background: #f4f4f4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .preview-container pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 600px) {
+            .env-selectors, .filters {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Markdown Reference</h1>
+
+    <div class="controls">
+        <div class="env-selectors">
+            <strong>내 환경:</strong>
+            <label><input type="checkbox" class="env-check" value="common" checked> 공통</label>
+            <label><input type="checkbox" class="env-check" value="github" checked> GitHub</label>
+            <label><input type="checkbox" class="env-check" value="obsidian" checked> Obsidian</label>
+            <label><input type="checkbox" class="env-check" value="vscode" checked> VS Code</label>
+            <div class="btn-group">
+                <button id="btn-select-all">전체 선택</button>
+                <button id="btn-deselect-all">전체 해제</button>
+            </div>
+        </div>
+        <div class="filters">
+            <label>
+                <input type="checkbox" id="switch-only-yes"> 
+                체크한 환경 모두에서 되는 것만 보기
+            </label>
+        </div>
+    </div>
+
+    <div id="item-list" class="item-list"></div>
+
+    <div class="preview-section">
+        <h2>미리보기</h2>
+        <div class="preview-container">
+            <pre id="preview-content"></pre>
+        </div>
+        <br>
+        <button id="btn-download" disabled>다운로드 (markdown-reference.md)</button>
+    </div>
+
+    <script src="items.js"></script>
+    <script>
+        const SUPPORT_MAP = {
+            'yes': '✅',
+            'diff': '⚠️',
+            'ext': '?',
+            'no': '❌',
+            'unknown': '-'
+        };
+
+        const ENVIRONMENTS = ['common', 'github', 'obsidian', 'vscode'];
+        const ENV_NAMES = {
+            'common': '공통',
+            'github': 'GitHub',
+            'obsidian': 'Obsidian',
+            'vscode': 'VS Code'
+        };
+
+        let state = {
+            enabledEnvs: new Set(['common', 'github', 'obsidian', 'vscode']),
+            selectedItemIds: new Set(),
+            onlyYes: false
+        };
+
+        const itemListEl = document.getElementById('item-list');
+        const previewEl = document.getElementById('preview-content');
+        const downloadBtn = document.getElementById('btn-download');
+
+        function render() {
+            itemListEl.innerHTML = '';
+            
+            ITEMS.forEach(item => {
+                const isShown = state.onlyYes 
+                    ? ENVIRONMENTS.filter(e => state.enabledEnvs.has(e)).every(e => item.support[e] === 'yes')
+                    : true;
+
+                if (!isShown) return;
+
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                
+                let hasIssues = false;
+                state.enabledEnvs.forEach(env => {
+                    if (item.support[env] !== 'yes' && item.support[env] !== 'unknown') {
+                        hasIssues = true;
+                    }
+                });
+                if (hasIssues) card.classList.add('has-issues');
+
+                const header = document.createElement('div');
+                header.className = 'item-header';
+
+                const titleArea = document.createElement('div');
+                titleArea.className = 'item-title-area';
+                
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.checked = state.selectedItemIds.has(item.id);
+                checkbox.addEventListener('change', () => {
+                    if (checkbox.checked) state.selectedItemIds.add(item.id);
+                    else state.selectedItemIds.delete(item.id);
+                    updatePreview();
+                });
+                titleArea.appendChild(checkbox);
+
+                const title = document.createElement('span');
+                title.className = 'item-title';
+                title.textContent = item.title;
+                titleArea.appendChild(title);
+
+                header.appendChild(titleArea);
+
+                const supportsRow = document.createElement('div');
+                supportsRow.className = 'item-supports';
+                ENVIRONMENTS.forEach(env => {
+                    if (state.enabledEnvs.has(env)) {
+                        const span = document.createElement('span');
+                        span.className = 'support-badge';
+                        span.textContent = `${ENV_NAMES[env]} ${SUPPORT_MAP[item.support[env]]}`;
+                        supportsRow.appendChild(span);
+                    }
+                });
+                header.appendChild(supportsRow);
+
+                card.appendChild(header);
+
+                const syntax = document.createElement('pre');
+                syntax.className = 'item-syntax';
+                syntax.textContent = item.syntax;
+                card.appendChild(syntax);
+
+                if (hasIssues) {
+                    const notes = document.createElement('div');
+                    notes.className = 'item-notes';
+                    ENVIRONMENTS.forEach(env => {
+                        if (state.enabledEnvs.has(env) && item.notes && item.notes[env]) {
+                            const noteEntry = document.createElement('div');
+                            noteEntry.className = 'note-entry';
+                            noteEntry.textContent = `${ENV_NAMES[env]}: ${item.notes[env]}`;
+                            notes.appendChild(noteEntry);
+                        }
+                    });
+                    card.appendChild(notes);
+                }
+
+                itemListEl.appendChild(card);
+            });
+
+            updatePreview();
+        }
+
+        function updatePreview() {
+            if (state.selectedItemIds.size === 0) {
+                previewEl.textContent = '(선택된 항목이 없습니다)';
+                downloadBtn.disabled = true;
+                return;
+            }
+
+            downloadBtn.disabled = false;
+            
+            let md = `# 마크다운 레퍼런스 (${Array.from(state.enabledEnvs).map(e => ENV_NAMES[e]).join(', ')})\n\n`;
+            
+            state.selectedItemIds.forEach(id => {
+                const item = ITEMS.find(i => i.id === id);
+                if (!item) return;
+
+                md += `## ${item.title}\n\n`;
+                md += `\`\`\`md\n${item.syntax}\n\`\`\`\n\n`;
+                
+                md += `| 환경 | 지원 | 메모 |\n`;
+                md += `| --- | --- | --- |\n`;
+                
+                ENVIRONMENTS.forEach(env => {
+                    if (state.enabledEnvs.has(env)) {
+                        const supportIcon = SUPPORT_MAP[item.support[env]];
+                        const note = (item.notes && item.notes[env]) ? item.notes[env] : 'null';
+                        md += `| ${ENV_NAMES[env]} | ${supportIcon} | ${note} |\n`;
+                    }
+                });
+                md += `\n`;
+            });
+
+            previewEl.textContent = md;
+        }
+
+        document.querySelectorAll('.env-check').forEach(cb => {
+            cb.addEventListener('change', (e) => {
+                if (e.target.checked) state.enabledEnvs.add(e.target.value);
+                else state.enabledEnvs.delete(e.target.value);
+                render();
+            });
+        });
+
+        document.getElementById('switch-only-yes').addEventListener('change', (e) => {
+            state.onlyYes = e.target.checked;
+            render();
+        });
+
+        document.getElementById('btn-select-all').addEventListener('click', () => {
+            ITEMS.forEach(item => {
+                const isShown = state.onlyYes 
+                    ? ENVIRONMENTS.filter(e => state.enabledEnvs.has(e)).every(e => item.support[e] === 'yes')
+                    : true;
+                if (isShown) state.selectedItemIds.add(item.id);
+            });
+            render();
+        });
+
+        document.getElementById('btn-deselect-all').addEventListener('click', () => {
+            ITEMS.forEach(item => {
+                const isShown = state.onlyYes 
+                    ? ENVIRONMENTS.filter(e => state.enabledEnvs.has(e)).every(e => item.support[e] === 'yes')
+                    : true;
+                if (isShown) state.selectedItemIds.delete(item.id);
+            });
+            render();
+        });
+
+        downloadBtn.addEventListener('click', () => {
+            const content = previewEl.textContent;
+            const blob = new Blob([content], { type: 'text/markdown' });
+            const filename = prompt("저장할 파일 이름을 입력하세요:", "markdown-reference.md");
+            if (filename) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+        });
+
+        render();
+    </script>
+</body>
+</html>
