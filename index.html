@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>환경별 마크다운 서식 레퍼런스</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-bg: #eff6ff;
+      --primary-border: #93c5fd;
+      --warn-border: #f59e0b;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header {
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    /* 환경 체크박스 버튼 */
+    .env-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .env-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      cursor: pointer;
+      user-select: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .env-chip:hover {
+      border-color: var(--primary);
+    }
+
+    .env-chip input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .env-chip.is-checked {
+      background: var(--primary-bg);
+      border-color: var(--primary);
+      color: #1d4ed8;
+    }
+
+    .env-sub {
+      font-weight: 400;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* 스위치 및 도구 모음 */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .switch-input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 44px;
+      height: 24px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      outline: none;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .switch-input::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .switch-input:checked {
+      background: var(--primary);
+    }
+
+    .switch-input:checked::after {
+      transform: translateX(20px);
+    }
+
+    .switch-input:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: #94a3b8;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+
+    .status-summary {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 항목 목록: 한 줄에 한 항목씩 세로 배치 */
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .item-card.has-caution {
+      border-color: var(--warn-border);
+    }
+
+    .item-card.is-selected {
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+
+    .item-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .item-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 1.05rem;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .item-check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .support-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      background: var(--surface-subtle);
+      border-radius: 8px;
+    }
+
+    .support-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .support-symbol-ext {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .item-notes {
+      margin: 10px 0 0;
+      padding: 10px 12px;
+      list-style: none;
+      background: var(--warn-bg);
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--warn-text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .item-notes li strong {
+      font-weight: 700;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* 미리보기 및 다운로드 */
+    .preview-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .download-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .filename-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 240px;
+    }
+
+    .filename-field label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .filename-field input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .filename-field input[type="text"]:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    #preview-output {
+      max-height: 480px;
+      overflow-y: auto;
+    }
+
+    .preview-empty {
+      color: #94a3b8;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 16px 12px 48px;
+      }
+
+      .panel,
+      .item-card {
+        padding: 14px;
+      }
+
+      .item-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .support-line {
+        width: 100%;
+      }
+
+      .download-controls button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>환경별 마크다운 서식 레퍼런스</h1>
+      <p>내가 사용하는 환경을 고르고 필요한 마크다운 문법만 모아 레퍼런스 문서(<code>.md</code>)로 내려받으세요.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="env-section-title">
+      <h2 id="env-section-title" class="panel-title">내가 쓰는 환경</h2>
+      <div id="env-controls" class="env-group"></div>
+
+      <div class="toolbar">
+        <label class="switch-label" for="only-all-yes">
+          <input type="checkbox" id="only-all-yes" class="switch-input" role="switch">
+          <span>체크한 환경 모두에서 되는 것만 보기</span>
+        </label>
+
+        <div class="action-bar">
+          <div class="btn-group">
+            <button type="button" id="select-all-btn">전체 선택</button>
+            <button type="button" id="deselect-all-btn">전체 해제</button>
+          </div>
+          <div id="status-summary" class="status-summary" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="legend" aria-label="지원 표시 기호 안내">
+        <span><strong>✅</strong> 해석됨</span>
+        <span><strong>⚠️</strong> 환경에 따라 다르게 보임</span>
+        <span><strong>?</strong> 확장·플러그인 필요</span>
+        <span><strong>❌</strong> 해석되지 않음(원문 노출)</span>
+        <span><strong>-</strong> 확인되지 않음</span>
+      </div>
+    </section>
+
+    <main>
+      <div id="items-container" class="items-list"></div>
+    </main>
+
+    <section class="panel" aria-labelledby="preview-title">
+      <div class="preview-header">
+        <h2 id="preview-title" class="panel-title" style="margin: 0;">미리보기</h2>
+        <div class="download-controls">
+          <div class="filename-field">
+            <label for="filename-input">파일 이름</label>
+            <input
+              type="text"
+              id="filename-input"
+              value="markdown-reference.md"
+              placeholder="markdown-reference.md"
+              aria-label="다운로드할 파일 이름"
+            >
+          </div>
+          <button type="button" id="download-btn" class="btn-primary" disabled>다운로드</button>
+        </div>
+      </div>
+      <pre id="preview-output"></pre>
+    </section>
+  </div>
+
+  <script>
+    const ENVIRONMENTS = [
+      { key: "common", label: "공통", detail: "CommonMark" },
+      { key: "github", label: "GitHub", detail: "GFM" },
+      { key: "obsidian", label: "Obsidian", detail: "" },
+      { key: "vscode", label: "VS Code", detail: "기본 미리보기" }
+    ];
+
+    const ENV_MAP = Object.fromEntries(ENVIRONMENTS.map((env) => [env.key, env]));
+
+    const SUPPORT_META = {
+      yes: { symbol: "✅", meaning: "해석된다" },
+      diff: { symbol: "⚠️", meaning: "해석된다. 환경에 따라 다르게 보인다" },
+      ext: { symbol: "?", meaning: "확장이나 플러그인을 깔아야 된다" },
+      no: { symbol: "❌", meaning: "해석되지 않는다. 글자 그대로 보인다" },
+      unknown: { symbol: "-", meaning: "확인되지 않음" }
+    };
+
+    const ITEMS = [
+      // 기본 문법 (8종)
+      {
+        id: "heading",
+        title: "제목",
+        syntax: "# 제목 1\n## 제목 2\n### 제목 3",
+        support: {
+          common: "yes",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "yes"
+        }
+      },
+      {
+        id: "emphasis",
+        title: "강조",
+        syntax: "*기울임*\n**굵게**\n***굵은 기울임***",
+        support: {
+          common: "yes",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "yes"
+        }
+      },
+      {
+        id: "list",
+        title: "목록",
+        syntax: "- 순서 없는 항목 1\n- 순서 없는 항목 2\n\n1. 순서 있는 항목 1\n2. 순서 있는 항목 2",
+        support: {
+          common: "yes",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "yes"
+        }
+      },
+      {
+        id: "link",
+        title: "링크",
+        syntax: "[예시 링크](https://example.com)",
+        support: {
+          common: "yes",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "yes"
+        }
+      },
+      {
+        id: "image",
+        title: "이미지",
+        syntax: "![대체 텍스트](https://example.com/image.png)",
+        support: {
+          common: "yes",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "yes"
+        }
+      },
+      {
+        id: "blockquote",
+        title: "인용",
+        syntax: "> 인용문 첫 줄\n> 인용문 둘째 줄",
+        support: {
+          common: "yes",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "yes"
+        }
+      },
+      {
+        id: "code-block",
+        title: "코드 블록",
+        syntax: "```js\nconsole.log(\"hello\");\n```",
+        support: {
+          common: "yes",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "yes"
+        }
+      },
+      {
+        id: "hr",
+        title: "수평선",
+        syntax: "---",
+        support: {
+          common: "yes",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "yes"
+        }
+      },
+
+      // 확장 문법 (15종)
+      {
+        id: "table",
+        title: "표",
+        syntax: "| 항목 | 설명 |\n| --- | --- |\n| A | 예시 내용 |",
+        support: {
+          common: "no",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "yes"
+        },
+        notes: {
+          common: "기본 문법이 아니라 파이프(|)와 하이픈(-)이 글자 그대로 보인다"
+        }
+      },
+      {
+        id: "task-list",
+        title: "체크박스(작업 목록)",
+        syntax: "- [ ] 할 일\n- [x] 끝난 일",
+        support: {
+          common: "no",
+          github: "diff",
+          obsidian: "yes",
+          vscode: "ext"
+        },
+        notes: {
+          common: "기본 문법이 아니라 [ ], [x]가 글자 그대로 보인다",
+          github: "체크박스 UI로 렌더링되며 이슈·PR 본문에서는 클릭하여 체크 상태를 바꿀 수 있다",
+          vscode: "기본 미리보기에서는 글자 그대로 보이며 Markdown Checkboxes 확장 설치가 필요하다"
+        }
+      },
+      {
+        id: "strikethrough",
+        title: "취소선",
+        syntax: "~~취소된 텍스트~~",
+        support: {
+          common: "no",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "yes"
+        },
+        notes: {
+          common: "기본 문법이 아니라 ~~ 기호가 글자 그대로 보인다"
+        }
+      },
+      {
+        id: "autolink",
+        title: "자동 링크",
+        syntax: "https://example.com",
+        support: {
+          common: "no",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "no"
+        },
+        notes: {
+          common: "꺾쇠(< >)로 감싸지 않은 URL은 링크로 변환되지 않고 일반 텍스트로 보인다",
+          vscode: "꺾쇠(<https://example.com>) 없이 쓴 URL은 기본 미리보기에서 클릭 가능한 링크가 되지 않는다"
+        }
+      },
+      {
+        id: "footnote",
+        title: "각주",
+        syntax: "각주가 달린 문장입니다.[^1]\n\n[^1]: 각주 상세 설명",
+        support: {
+          common: "no",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "ext"
+        },
+        notes: {
+          common: "기본 문법이 아니라 [^1] 표기가 글자 그대로 보인다",
+          vscode: "Markdown Footnotes 확장을 설치해야 각주 링크로 해석된다"
+        }
+      },
+      {
+        id: "alert",
+        title: "경고 블록(> [!NOTE])",
+        syntax: "> [!NOTE]\n> 참고해야 할 중요 안내 문구입니다.",
+        support: {
+          common: "no",
+          github: "yes",
+          obsidian: "diff",
+          vscode: "ext"
+        },
+        notes: {
+          common: "일반 인용문으로 처리되어 [!NOTE] 글자가 그대로 보인다",
+          obsidian: "Obsidian 콜아웃 블록으로 해석되어 아이콘과 색상 박스 형태가 GitHub과 다르게 표시된다",
+          vscode: "Markdown GitHub Alerts 확장을 설치해야 경고 박스로 렌더링된다"
+        }
+      },
+      {
+        id: "callout",
+        title: "콜아웃(> [!info])",
+        syntax: "> [!info]+ 안내 제목\n> 접거나 펼칠 수 있는 콜아웃 내용입니다.",
+        support: {
+          common: "no",
+          github: "no",
+          obsidian: "yes",
+          vscode: "no"
+        },
+        notes: {
+          common: "일반 인용문으로 처리되어 [!info]+ 글자가 그대로 보인다",
+          github: "GitHub은 NOTE·TIP·IMPORTANT·WARNING·CAUTION 5종만 지원하며 [!info]와 접기(+) 문법은 일반 인용문으로 보인다",
+          vscode: "기본 미리보기에서 일반 인용문으로 보이며 [!info]+가 그대로 출력된다"
+        }
+      },
+      {
+        id: "details",
+        title: "접기(<details>)",
+        syntax: "<details>\n<summary>눌러서 펼치기</summary>\n\n숨겨진 본문 내용\n</details>",
+        support: {
+          common: "diff",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "yes"
+        },
+        notes: {
+          common: "원시 HTML 블록으로 통과되지만 렌더러의 HTML 허용 설정과 내부 빈 줄 여부에 따라 표시가 달라진다"
+        }
+      },
+      {
+        id: "mermaid",
+        title: "mermaid",
+        syntax: "```mermaid\ngraph TD;\n  A[시작] --> B[끝];\n```",
+        support: {
+          common: "no",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "ext"
+        },
+        notes: {
+          common: "다이어그램으로 그려지지 않고 일반 코드 블록 텍스트로 보인다",
+          vscode: "Markdown Preview Mermaid Support 확장을 설치해야 다이어그램이 렌더링된다"
+        }
+      },
+      {
+        id: "math",
+        title: "수식($)",
+        syntax: "인라인 수식: $E = mc^2$\n\n$$\n\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}\n$$",
+        support: {
+          common: "no",
+          github: "yes",
+          obsidian: "yes",
+          vscode: "yes"
+        },
+        notes: {
+          common: "$ 기호와 LaTeX 수식 원문이 글자 그대로 보인다"
+        }
+      },
+      {
+        id: "wikilink",
+        title: "위키 링크([[ ]])",
+        syntax: "[[연결할 문서]]\n[[연결할 문서|표시 텍스트]]",
+        support: {
+          common: "no",
+          github: "no",
+          obsidian: "yes",
+          vscode: "ext"
+        },
+        notes: {
+          common: "링크로 변환되지 않고 [[연결할 문서]] 글자 그대로 보인다",
+          github: "일반 저장소 마크다운 파일에서는 해석되지 않고 글자 그대로 보인다",
+          vscode: "Foam 또는 Markdown Notes 확장을 설치해야 위키 링크로 이동·미리보기가 된다"
+        }
+      },
+      {
+        id: "embed",
+        title: "임베드(![[ ]])",
+        syntax: "![[diagram.png]]\n![[다른 문서#요약]]",
+        support: {
+          common: "no",
+          github: "no",
+          obsidian: "yes",
+          vscode: "no"
+        },
+        notes: {
+          common: "임베드되지 않고 ![[diagram.png]] 글자 그대로 보인다",
+          github: "해석되지 않고 글자 그대로 보인다",
+          vscode: "기본 미리보기에서 해석되지 않고 글자 그대로 보인다"
+        }
+      },
+      {
+        id: "tag",
+        title: "태그(#태그)",
+        syntax: "#태그 #프로젝트/주간정리",
+        support: {
+          common: "no",
+          github: "no",
+          obsidian: "yes",
+          vscode: "no"
+        },
+        notes: {
+          common: "# 뒤에 공백이 없어 제목으로도 태그로도 해석되지 않고 글자 그대로 보인다",
+          github: "이슈·PR 번호(#1)가 아닌 일반 #태그는 단순 텍스트로 보인다",
+          vscode: "단순 텍스트로 보인다"
+        }
+      },
+      {
+        id: "highlight",
+        title: "하이라이트(==글자==)",
+        syntax: "문장 속 ==중요한 부분== 강조하기",
+        support: {
+          common: "no",
+          github: "no",
+          obsidian: "yes",
+          vscode: "ext"
+        },
+        notes: {
+          common: "== 기호가 형광펜으로 바뀌지 않고 글자 그대로 보인다",
+          github: "== 기호가 글자 그대로 보인다 (HTML <mark> 태그를 대신 써야 함)",
+          vscode: "Markdown Extended 등 하이라이트 플러그인 확장을 설치해야 적용된다"
+        }
+      },
+      {
+        id: "comment",
+        title: "주석(%% %%)",
+        syntax: "화면에 보이는 글 %% 숨겨지는 Obsidian 주석 %% 이어지는 글",
+        support: {
+          common: "no",
+          github: "no",
+          obsidian: "yes",
+          vscode: "no"
+        },
+        notes: {
+          common: "숨겨지지 않고 %% 기호와 주석 내용이 그대로 노출된다",
+          github: "숨겨지지 않고 그대로 노출된다 (HTML 주석 <!-- -->을 써야 함)",
+          vscode: "숨겨지지 않고 %% 기호와 주석 내용이 그대로 노출된다"
+        }
+      }
+    ];
+
+    const state = {
+      checkedEnvs: new Set(ENVIRONMENTS.map((env) => env.key)),
+      onlyAllYes: false,
+      selectedItemIds: new Set()
+    };
+
+    const envControlsEl = document.getElementById("env-controls");
+    const onlyAllYesEl = document.getElementById("only-all-yes");
+    const selectAllBtn = document.getElementById("select-all-btn");
+    const deselectAllBtn = document.getElementById("deselect-all-btn");
+    const statusSummaryEl = document.getElementById("status-summary");
+    const itemsContainerEl = document.getElementById("items-container");
+    const previewOutputEl = document.getElementById("preview-output");
+    const filenameInputEl = document.getElementById("filename-input");
+    const downloadBtn = document.getElementById("download-btn");
+
+    function getSupportValue(item, envKey) {
+      const value = item.support && item.support[envKey];
+      return Object.prototype.hasOwnProperty.call(SUPPORT_META, value) ? value : "unknown";
+    }
+
+    function getOrderedCheckedEnvs() {
+      return ENVIRONMENTS
+        .map((env) => env.key)
+        .filter((key) => state.checkedEnvs.has(key));
+    }
+
+    function getVisibleItems() {
+      const checkedEnvs = getOrderedCheckedEnvs();
+      if (checkedEnvs.length === 0) {
+        return [];
+      }
+
+      if (state.onlyAllYes) {
+        return ITEMS.filter((item) =>
+          checkedEnvs.every((envKey) => getSupportValue(item, envKey) === "yes")
+        );
+      }
+
+      // 특정 환경만 선택한 경우 해당 환경들 중 하나라도 해석/확장 가능한 문법을 표시
+      return ITEMS.filter((item) =>
+        checkedEnvs.some((envKey) => getSupportValue(item, envKey) !== "no")
+      );
+    }
+
+    function renderEnvControls() {
+      envControlsEl.textContent = "";
+      ENVIRONMENTS.forEach((env) => {
+        const isChecked = state.checkedEnvs.has(env.key);
+        const label = document.createElement("label");
+        label.className = "env-chip" + (isChecked ? " is-checked" : "");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = env.key;
+        checkbox.checked = isChecked;
+        checkbox.dataset.env = env.key;
+        checkbox.addEventListener("change", () => {
+          if (checkbox.checked) {
+            state.checkedEnvs.add(env.key);
+          } else {
+            state.checkedEnvs.delete(env.key);
+          }
+          renderAll();
+        });
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = env.label;
+
+        label.appendChild(checkbox);
+        label.appendChild(nameSpan);
+
+        if (env.detail) {
+          const detailSpan = document.createElement("span");
+          detailSpan.className = "env-sub";
+          detailSpan.textContent = `(${env.detail})`;
+          label.appendChild(detailSpan);
+        }
+
+        envControlsEl.appendChild(label);
+      });
+    }
+
+    function renderItems() {
+      const checkedEnvs = getOrderedCheckedEnvs();
+      const visibleItems = getVisibleItems();
+      itemsContainerEl.textContent = "";
+
+      selectAllBtn.disabled = visibleItems.length === 0;
+      deselectAllBtn.disabled = visibleItems.length === 0;
+
+      const hiddenSelectedCount = Array.from(state.selectedItemIds).filter(
+        (id) => !visibleItems.some((item) => item.id === id)
+      ).length;
+
+      statusSummaryEl.textContent =
+        `표시 ${visibleItems.length}개 · 선택 ${state.selectedItemIds.size}개` +
+        (hiddenSelectedCount > 0 ? ` (필터 외 선택 유지 ${hiddenSelectedCount}개)` : "");
+
+      if (checkedEnvs.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "위에서 사용할 환경을 최소 1개 이상 체크해 주세요.";
+        itemsContainerEl.appendChild(empty);
+        return;
+      }
+
+      if (visibleItems.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "선택한 조건에 해당하는 마크다운 서식 항목이 없습니다.";
+        itemsContainerEl.appendChild(empty);
+        return;
+      }
+
+      visibleItems.forEach((item) => {
+        const cautionEnvs = checkedEnvs.filter((envKey) => {
+          const status = getSupportValue(item, envKey);
+          return status === "no" || status === "diff" || status === "ext";
+        });
+        const hasCaution = cautionEnvs.length > 0;
+        const isSelected = state.selectedItemIds.has(item.id);
+
+        const card = document.createElement("article");
+        card.className =
+          "item-card" +
+          (hasCaution ? " has-caution" : "") +
+          (isSelected ? " is-selected" : "");
+        card.dataset.itemId = item.id;
+
+        const header = document.createElement("div");
+        header.className = "item-header";
+
+        const titleLabel = document.createElement("label");
+        titleLabel.className = "item-check-label";
+
+        const itemCheckbox = document.createElement("input");
+        itemCheckbox.type = "checkbox";
+        itemCheckbox.checked = isSelected;
+        itemCheckbox.dataset.selectId = item.id;
+        itemCheckbox.addEventListener("change", () => {
+          if (itemCheckbox.checked) {
+            state.selectedItemIds.add(item.id);
+          } else {
+            state.selectedItemIds.delete(item.id);
+          }
+          card.classList.toggle("is-selected", itemCheckbox.checked);
+          updateStatusAndPreview();
+        });
+
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = item.title;
+
+        titleLabel.appendChild(itemCheckbox);
+        titleLabel.appendChild(titleSpan);
+
+        const supportLine = document.createElement("div");
+        supportLine.className = "support-line";
+
+        checkedEnvs.forEach((envKey) => {
+          const status = getSupportValue(item, envKey);
+          const meta = SUPPORT_META[status];
+          const badge = document.createElement("span");
+          badge.className = "support-badge";
+          badge.title = `${ENV_MAP[envKey].label}: ${meta.meaning}`;
+
+          const envNameText = document.createTextNode(`${ENV_MAP[envKey].label} `);
+          badge.appendChild(envNameText);
+
+          if (status === "ext") {
+            const extMark = document.createElement("span");
+            extMark.className = "support-symbol-ext";
+            extMark.textContent = meta.symbol;
+            badge.appendChild(extMark);
+          } else {
+            badge.appendChild(document.createTextNode(meta.symbol));
+          }
+
+          supportLine.appendChild(badge);
+        });
+
+        header.appendChild(titleLabel);
+        header.appendChild(supportLine);
+
+        const syntaxPre = document.createElement("pre");
+        syntaxPre.textContent = item.syntax;
+
+        card.appendChild(header);
+        card.appendChild(syntaxPre);
+
+        if (hasCaution) {
+          const noteItems = cautionEnvs
+            .map((envKey) => {
+              const status = getSupportValue(item, envKey);
+              const noteText = item.notes && item.notes[envKey];
+              if (!noteText) {
+                return null;
+              }
+              return {
+                label: ENV_MAP[envKey].label,
+                symbol: SUPPORT_META[status].symbol,
+                note: noteText
+              };
+            })
+            .filter(Boolean);
+
+          if (noteItems.length > 0) {
+            const notesList = document.createElement("ul");
+            notesList.className = "item-notes";
+            noteItems.forEach((entry) => {
+              const li = document.createElement("li");
+              const strong = document.createElement("strong");
+              strong.textContent = `${entry.label} ${entry.symbol}: `;
+              li.appendChild(strong);
+              li.appendChild(document.createTextNode(entry.note));
+              notesList.appendChild(li);
+            });
+            card.appendChild(notesList);
+          }
+        }
+
+        itemsContainerEl.appendChild(card);
+      });
+    }
+
+    function buildMarkdownReference() {
+      const selectedItems = ITEMS.filter((item) => state.selectedItemIds.has(item.id));
+      if (selectedItems.length === 0) {
+        return "";
+      }
+
+      const checkedEnvs = getOrderedCheckedEnvs();
+      const envTitle = checkedEnvs.length > 0
+        ? checkedEnvs.map((key) => ENV_MAP[key].label).join(", ")
+        : "null";
+
+      const sections = selectedItems.map((item) => {
+        const rows = checkedEnvs.length > 0
+          ? checkedEnvs
+              .map((envKey) => {
+                const status = getSupportValue(item, envKey);
+                const symbol = SUPPORT_META[status].symbol;
+                const rawNote =
+                  status !== "yes" && item.notes && item.notes[envKey]
+                    ? String(item.notes[envKey]).trim()
+                    : "";
+                const memo = rawNote ? rawNote.replace(/\|/g, "\\|") : "null";
+                return `| ${ENV_MAP[envKey].label} | ${symbol} | ${memo} |`;
+              })
+              .join("\n")
+          : "| null | null | null |";
+
+        return [
+          `## ${item.title}`,
+          "",
+          "```md",
+          item.syntax || "null",
+          "```",
+          "",
+          "| 환경 | 지원 | 메모 |",
+          "| --- | --- | --- |",
+          rows
+        ].join("\n");
+      });
+
+      return `# 마크다운 레퍼런스 (${envTitle})\n\n${sections.join("\n\n")}\n`;
+    }
+
+    function updateStatusAndPreview() {
+      const visibleItems = getVisibleItems();
+      const hiddenSelectedCount = Array.from(state.selectedItemIds).filter(
+        (id) => !visibleItems.some((item) => item.id === id)
+      ).length;
+
+      statusSummaryEl.textContent =
+        `표시 ${visibleItems.length}개 · 선택 ${state.selectedItemIds.size}개` +
+        (hiddenSelectedCount > 0 ? ` (필터 외 선택 유지 ${hiddenSelectedCount}개)` : "");
+
+      const markdown = buildMarkdownReference();
+      if (!markdown) {
+        previewOutputEl.classList.add("preview-empty");
+        previewOutputEl.textContent = "항목을 체크하면 다운로드할 마크다운 레퍼런스 미리보기가 여기에 표시됩니다.";
+        downloadBtn.disabled = true;
+      } else {
+        previewOutputEl.classList.remove("preview-empty");
+        previewOutputEl.textContent = markdown;
+        downloadBtn.disabled = false;
+      }
+    }
+
+    function normalizeFilename(rawName) {
+      const trimmed = String(rawName || "").trim();
+      if (!trimmed) {
+        return "markdown-reference.md";
+      }
+      const sanitized = trimmed.replace(/[<>:"/\\|?*\x00-\x1F]/g, "-");
+      if (!/\.[a-zA-Z0-9]+$/.test(sanitized)) {
+        return `${sanitized}.md`;
+      }
+      return sanitized;
+    }
+
+    function handleDownload() {
+      const markdown = buildMarkdownReference();
+      if (!markdown) {
+        return;
+      }
+
+      const filename = normalizeFilename(filenameInputEl.value);
+      filenameInputEl.value = filename;
+
+      const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = filename;
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function renderAll() {
+      renderEnvControls();
+      renderItems();
+      updateStatusAndPreview();
+    }
+
+    onlyAllYesEl.addEventListener("change", () => {
+      state.onlyAllYes = onlyAllYesEl.checked;
+      renderItems();
+      updateStatusAndPreview();
+    });
+
+    selectAllBtn.addEventListener("click", () => {
+      const visibleItems = getVisibleItems();
+      visibleItems.forEach((item) => state.selectedItemIds.add(item.id));
+      renderItems();
+      updateStatusAndPreview();
+    });
+
+    deselectAllBtn.addEventListener("click", () => {
+      const visibleItems = getVisibleItems();
+      visibleItems.forEach((item) => state.selectedItemIds.delete(item.id));
+      renderItems();
+      updateStatusAndPreview();
+    });
+
+    downloadBtn.addEventListener("click", handleDownload);
+
+    renderAll();
+  </script>
+</body>
+</html>
+
