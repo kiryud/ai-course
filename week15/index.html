@@ -196,21 +196,9 @@
 
     <script src="items.js"></script>
     <script>
-        const SUPPORT_MAP = {
-            'yes': '✅',
-            'diff': '⚠️',
-            'ext': '?',
-            'no': '❌',
-            'unknown': '-'
-        };
-
+        const SUPPORT_MAP = { 'yes': '✅', 'diff': '⚠️', 'ext': '?', 'no': '❌', 'unknown': '-' };
         const ENVIRONMENTS = ['common', 'github', 'obsidian', 'vscode'];
-        const ENV_NAMES = {
-            'common': '공통',
-            'github': 'GitHub',
-            'obsidian': 'Obsidian',
-            'vscode': 'VS Code'
-        };
+        const ENV_NAMES = { 'common': '공통', 'github': 'GitHub', 'obsidian': 'Obsidian', 'vscode': 'VS Code' };
 
         let state = {
             enabledEnvs: new Set(['common', 'github', 'obsidian', 'vscode']),
@@ -224,12 +212,10 @@
 
         function render() {
             itemListEl.innerHTML = '';
-            
             ITEMS.forEach(item => {
                 const isShown = state.onlyYes 
                     ? ENVIRONMENTS.filter(e => state.enabledEnvs.has(e)).every(e => item.support[e] === 'yes')
                     : true;
-
                 if (!isShown) return;
 
                 const card = document.createElement('div');
@@ -237,9 +223,7 @@
                 
                 let hasIssues = false;
                 state.enabledEnvs.forEach(env => {
-                    if (item.support[env] !== 'yes' && item.support[env] !== 'unknown') {
-                        hasIssues = true;
-                    }
+                    if (item.support[env] !== 'yes' && item.support[env] !== 'unknown') hasIssues = true;
                 });
                 if (hasIssues) card.classList.add('has-issues');
 
@@ -248,7 +232,6 @@
 
                 const titleArea = document.createElement('div');
                 titleArea.className = 'item-title-area';
-                
                 const checkbox = document.createElement('input');
                 checkbox.type = 'checkbox';
                 checkbox.checked = state.selectedItemIds.has(item.id);
@@ -263,7 +246,6 @@
                 title.className = 'item-title';
                 title.textContent = item.title;
                 titleArea.appendChild(title);
-
                 header.appendChild(titleArea);
 
                 const supportsRow = document.createElement('div');
@@ -277,7 +259,6 @@
                     }
                 });
                 header.appendChild(supportsRow);
-
                 card.appendChild(header);
 
                 const syntax = document.createElement('pre');
@@ -298,10 +279,8 @@
                     });
                     card.appendChild(notes);
                 }
-
                 itemListEl.appendChild(card);
             });
-
             updatePreview();
         }
 
@@ -311,21 +290,13 @@
                 downloadBtn.disabled = true;
                 return;
             }
-
             downloadBtn.disabled = false;
-            
             let md = `# 마크다운 레퍼런스 (${Array.from(state.enabledEnvs).map(e => ENV_NAMES[e]).join(', ')})\n\n`;
-            
             state.selectedItemIds.forEach(id => {
                 const item = ITEMS.find(i => i.id === id);
                 if (!item) return;
-
-                md += `## ${item.title}\n\n`;
-                md += `\`\`\`md\n${item.syntax}\n\`\`\`\n\n`;
-                
-                md += `| 환경 | 지원 | 메모 |\n`;
-                md += `| --- | --- | --- |\n`;
-                
+                md += `## ${item.title}\n\n\`\`\`md\n${item.syntax}\n\`\`\`\n\n`;
+                md += `| 환경 | 지원 | 메모 |\n| --- | --- | --- |\n`;
                 ENVIRONMENTS.forEach(env => {
                     if (state.enabledEnvs.has(env)) {
                         const supportIcon = SUPPORT_MAP[item.support[env]];
@@ -335,7 +306,6 @@
                 });
                 md += `\n`;
             });
-
             previewEl.textContent = md;
         }
 
